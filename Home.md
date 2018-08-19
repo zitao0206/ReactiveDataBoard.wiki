@@ -12,7 +12,7 @@ XYReactWhiteBoard是一个严格的单例，app全局只有一份，推荐在app
      [[[XYReactWhiteBoard shareBoard] signalForKey:@"video_edit_key"] subscribeNext:^(id x) {
           NSLog(@"----------------->%@",x);
       }]; 
-
+   ```
 或者
 
    `id x =  [[[XYReactWhiteBoard shareBoard] valueForKey:@"video_edit_key"]];`
