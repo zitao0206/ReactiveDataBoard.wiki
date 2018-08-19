@@ -31,17 +31,17 @@ XYReactWhiteBoard是一个严格的单例，app全局只有一份，推荐在app
 
 ## 2、数据黑板类：XYReactBlackBoard
 XYReactBlackBoard是一个普通的工具类，也就是说，要使用它，你首先需要初始化它，它可以作为任意类对象的内部变量去使用，多个对象之间的通讯，需要持有一份whiteBoard才行，它的使用也很简单：
-### 1）初始化（必须）：
+   * 1）初始化（必须）：
 `XYReactBlackBoard *blackBoard = [[XYReactBlackBoard alloc] init];`
-### 2）数据的订阅（同whiteBoard）（必须）：
+   * 2）数据的订阅（同whiteBoard）（必须）：
 `[[blackBoard signalForKey:@"video_edit_key"] subscribeNext:^(id x) {
         NSLog(@"video_edit_key:--------->%@",x);
  }];`
-### 3）数据的发送（同whiteBoard）（必须）：
+   * 3）数据的发送（同whiteBoard）（必须）：
  `[blackBoard setValue:@"test" forKey:@"video_edit_key"];`
-### 4）信号的删除操作（可选，同whiteBoard）：
+   * 4）信号的删除操作（可选，同whiteBoard）：
  `[blackBoard removeValueForKey:@"video_edit_key"];`
-5） 信号的暂停与重启（可选）
- [blackBoard pauseSignalForKey:@"video_edit_key"];
- [blackBoard restartSignalForKey:@"video_edit_key"];
+   * 5） 信号的暂停与重启（可选）
+ `[blackBoard pauseSignalForKey:@"video_edit_key"];`
+ `[blackBoard restartSignalForKey:@"video_edit_key"];`
 信号暂停后，针对次key值的信号将不会在接收到信号的传值；
