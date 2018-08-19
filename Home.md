@@ -23,7 +23,7 @@ XYReactWhiteBoard是一个严格的单例，app全局只有一份，推荐在app
 [[XYReactWhiteBoard shareBoard] setValue:@"hello world.." forKey:@"video_edit_key"]; 
 ```
 
-   * 3) key值数据的移除（可选，但是强烈推荐）， 如果你已经完成你的数据传递，建议针对key值进行remove，代码如下：
+    * 3) key值数据的移除（可选，但是强烈推荐）， 如果你已经完成你的数据传递，建议针对key值进行remove，代码如下：
 
 ```Objective-C
 [[XYReactWhiteBoard shareBoard] removeValueForKey:@"video_edit_key"];
@@ -62,6 +62,7 @@ XYReactBlackBoard *blackBoard = [[XYReactBlackBoard alloc] init];
 ```Objective-C
  [blackBoard pauseSignalForKey:@"video_edit_key"];
 ```
+
 ```Objective-C
  [blackBoard restartSignalForKey:@"video_edit_key"];
 ```
