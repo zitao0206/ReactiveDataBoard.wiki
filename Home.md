@@ -8,9 +8,9 @@ XYReactDataBoard有两种数据板，分别是数据白板类XYReactWhiteBoard�
 XYReactWhiteBoard是一个严格的单例，app全局只有一份，推荐在app启动初始化时进行实例化。因为是单例，所以它可以实现内存中任意模块之间的数据实时通讯，具体使用例子如下：
    1）数据的订阅（必须），首先你需要针对某一个key值进行订阅，代码如下：
 
-``` [[[XYReactWhiteBoard shareBoard] signalForKey:@"video_edit_key"] subscribeNext:^(id x) {
+```` [[[XYReactWhiteBoard shareBoard] signalForKey:@"video_edit_key"] subscribeNext:^(id x) {
         NSLog(@"----------------->%@",x);
-  }]; ```
+  }]; ````
 
 或者
 
